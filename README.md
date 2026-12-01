@@ -91,6 +91,18 @@ Concordance C: the share of field pairs ranked in the right order (0.5 = random,
 The agent-built methods rank fields clearly better than the simple baselines, which are close to random.
 The drop on the fresh set shows the methods are not yet stable across new fields.
 
+### Ranking by damage difference (`c_r4b`)
+
+Share of field pairs put in the right order, by how different their insured losses are.
+
+| Damage difference between fields | Development | Lockbox | Fresh set |
+|---|---|---|---|
+| under 10% (e.g. 45% vs 50%) | 54% | 55% | 50% |
+| 10–20% | 62% | 61% | 53% |
+| 20–30% | 72% | 67% | 63% |
+| 30–50% (e.g. 40% vs 80%) | 82% | 74% | 64% |
+| over 50% | 91% | 83% | 84% |
+
 ## Status: research prototype
 
 This repository is the **cleaned export of the initial research phase**. The satellite-only methods can still be improved—and combining satellite observations with weather forecasts and terrain data, plus expanding labelled fields across more years, regions, and crops, is the natural next step. Rather than extending this exploratory codebase directly, the proven components (`data/s2.py`, `data/s2qa.py`, `competition/`, `methods/c_r4b/`) are planned to be rebuilt into the installable, automatically tested **Tutti Frosti** Python library (with CI and documentation).
